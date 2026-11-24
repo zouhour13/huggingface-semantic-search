@@ -1,40 +1,53 @@
-
-cat > README.md <<'EOF'
 # Hugging Face Semantic Search
 
 ## Project Objective
 
-This project explores the development of a semantic search engine using pretrained sentence embedding models from the Hugging Face ecosystem.
+This project explores semantic search using pretrained sentence embedding models from the Hugging Face ecosystem.
 
-The main objective is to understand how natural language can be transformed into numerical representations (embeddings) and how these representations can be used to retrieve documents based on semantic similarity rather than exact keyword matching.
+The objective is to transform natural language into numerical representations (embeddings) and retrieve documents based on semantic similarity rather than exact keyword matching.
 
-The project uses [`sentence-transformers/all-MiniLM-L6-v2`](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), a lightweight pretrained transformer model that generates 384-dimensional sentence embeddings.
+The project uses [sentence-transformers/all-MiniLM-L6-v2](https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2), a lightweight pretrained transformer model that generates 384-dimensional sentence embeddings.
+
+## Implemented Features
+
+- Load a pretrained Sentence Transformer model.
+- Generate document and query embeddings.
+- Calculate cosine similarity.
+- Rank documents by similarity.
+- Retrieve the Top-K most relevant documents.
+- Validate search inputs and handle edge cases.
 
 ## Learning Objectives
 
-- Explore pretrained transformer models and their configurations.
+- Explore pretrained transformer models.
 - Understand tokenization and sentence embeddings.
-- Generate and inspect numerical text representations.
-- Implement semantic similarity using cosine similarity.
-- Build a document retrieval system using Top-K ranking.
-- Compare semantic search with traditional keyword-based search.
-- Benchmark inference performance on CPU and, if available, GPU.
-- Evaluate retrieval quality using Precision@K and Recall@K.
+- Understand how semantic similarity works.
+- Implement a basic document retrieval system.
+- Explore the foundations of information retrieval.
 
 ## Technical Stack
 
-- Python
-- Hugging Face Hub
+- Python 3.12
+- Hugging Face
 - Sentence Transformers
 - PyTorch
 - NumPy
-- Pandas
+- scikit-learn
 - Jupyter Notebook
-- Git and GitHub
+- uv
 
-## Expected Outcome
+## Current Limitations
 
-By the end of this project, the objective is to build a reproducible semantic search engine, evaluate its retrieval quality, benchmark its inference performance, and document the technical decisions and limitations.
+- Uses a small, manually defined document collection.
+- Stores document embeddings in memory.
+- Uses brute-force cosine similarity for retrieval.
+- Has not yet been evaluated on a formal retrieval benchmark.
 
-This project is intended as a practical exploration of sentence embeddings and information retrieval, providing foundations for more advanced applications such as Retrieval-Augmented Generation (RAG).
-EOF
+## Future Improvements
+
+- Load documents from external datasets.
+- Compare semantic search with keyword-based search.
+- Evaluate retrieval quality using Precision@K and Recall@K.
+- Benchmark inference performance on CPU and GPU.
+- Explore vector databases for larger document collections.
+- Integrate the retrieval pipeline into a Retrieval-Augmented Generation (RAG) application.
